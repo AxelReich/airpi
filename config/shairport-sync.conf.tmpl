@@ -1,0 +1,10 @@
+// Managed by airpi/install.sh. Edit airpi.env and re-run the installer
+// instead of editing this file. Full reference: /etc/shairport-sync.conf.sample
+general =
+{
+  name = "@AIRPLAY_NAME@";
+  // Native PipeWire output. The ALSA backend through pipewire-alsa delivered
+  // pure silence on this setup, so do not switch back to "alsa".
+  output_backend = "pipewire";
+  service_type = "@SERVICE_TYPE@";
+};

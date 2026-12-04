@@ -1,0 +1,4 @@
+airpi.env
+*.tar.gz
+soloist
+.config/

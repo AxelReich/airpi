@@ -1,0 +1,17 @@
+[Unit]
+Description=Spotify Soloist (Spotify Connect device -> PipeWire -> Bluetooth speaker)
+After=pipewire.service wireplumber.service network-online.target
+Wants=pipewire.service wireplumber.service
+
+[Service]
+# Holds SOLOIST_API_KEY=... (mode 600). Never commit this file.
+EnvironmentFile=%h/.config/soloist/env
+ExecStart=/usr/local/bin/soloist --device-name "@SPOTIFY_NAME@" --api-key ${SOLOIST_API_KEY} --initial-volume @SOLOIST_VOLUME@
+Restart=on-failure
+RestartSec=5
+# Exit code 10 = this Soloist build expired (builds last 90 days).
+# Don't restart-loop on it; run scripts/update-soloist.sh instead.
+RestartPreventExitStatus=10
+
+[Install]
+WantedBy=default.target

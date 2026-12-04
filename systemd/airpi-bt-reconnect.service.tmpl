@@ -1,0 +1,6 @@
+[Unit]
+Description=Reconnect the Bluetooth speaker if it dropped
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/airpi-bt-reconnect @SPEAKER_MAC@
